@@ -97,7 +97,6 @@ export default function Search() {
       <button
         type="button"
         onClick={open}
-        aria-label="Search Ctrl K"
         aria-keyshortcuts="Control+K Meta+K"
         className="flex h-11 min-w-11 items-center justify-center gap-2 tactile rounded-full text-lg md:border md:border-white/45 md:px-4"
       >
@@ -105,7 +104,7 @@ export default function Search() {
           <circle cx="10.5" cy="10.5" r="6.5" />
           <path d="m15.5 15.5 5 5" />
         </svg>
-        <span className="max-md:hidden">Search</span>
+        <span className="max-md:sr-only">Search</span>{' '}
         <kbd className="font-sans text-sm text-white/80 max-md:hidden">Ctrl K</kbd>
       </button>
 
