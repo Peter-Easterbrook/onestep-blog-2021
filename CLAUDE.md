@@ -33,7 +33,7 @@ A new category works without setup but gets a grey swatch until it has an entry 
 
 - Tailwind v4, configured in `app/globals.css` (no config file). Colours are tokens (`bg-paper`, `text-ink`, `text-ink-soft`, `border-rule`, `text-link`, `text-pencil`, `bg-blueprint`) defined as `light-dark()` pairs, so use them rather than `dark:` variants.
 - Themes follow `color-scheme`. `data-theme` on `<html>` exists only when the reader has overridden the system setting.
-- Headings, and anything else in `font-display`, are weight 300. White text is never bold: `font-semibold` drops to 400 automatically inside `.on-blueprint` and in the dark theme.
+- Headings, and anything else in `font-display`, are weight 300, as is all text inside `.on-blueprint`. White text is never bold: `font-semibold` drops to 400 in the dark theme. The home page also sets its labels at 400.
 - No underlines anywhere. Use `tactile` for text controls and `sheet` / `sheet-button` / `card` for things that lift and press (all in `app/globals.css`). Links in post bodies sit on a tinted label (so they do not rely on text colour alone) and get a marker swipe on hover.
 - Images are deliberately kept out of image search, through `public/robots.txt` and `noimageindex`.
 - The logo is polished steel and washes out on white: always place it on `bg-blueprint`, which is the same in both themes. `osw-mark.png` is the inner emblem cropped from `osw-logo-26.png` for small sizes.

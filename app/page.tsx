@@ -12,7 +12,8 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <div className="wrap">
+      {/* The home page is set lighter than the rest: labels at 400, not 600. */}
+      <div className="wrap [--font-weight-semibold:400]">
         <section aria-labelledby="latest" className="pt-16">
           <h2 id="latest" className="mb-6 text-3xl">
             Latest post

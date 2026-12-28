@@ -48,12 +48,12 @@ export default function Hero() {
           <h1 className="text-[clamp(2.5rem,5.4vw,4.4rem)] leading-[1.03]">
             Web development, one step at a time
           </h1>
-          <p className="mt-5 max-w-[34ch] text-xl text-[#d5e4f4]">
+          <p className="mt-5 max-w-[34ch] text-[1.375rem] leading-normal text-[#d5e4f4]">
             Tips, tricks and working notes on JavaScript, CSS, Python and the tools around them.
           </p>
           <Link
             href="/blog"
-            className="sheet sheet-button mt-8 inline-flex h-12 items-center rounded bg-white px-6 text-lg font-medium text-blueprint [--sheet-shadow:#6fa9e6]"
+            className="sheet sheet-button mt-8 inline-flex h-12 items-center rounded bg-white px-6 text-lg font-normal text-blueprint [--sheet-shadow:#6fa9e6]"
           >
             Read all posts
           </Link>

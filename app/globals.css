@@ -27,9 +27,9 @@
 }
 
 /*
- * Weights: headings (anything in the display font) are always 300. White text is
- * never bold, so `font-semibold` labels drop to 400 on the blueprint field and
- * throughout the dark theme.
+ * Weights: headings (anything in the display font) and text on the blueprint
+ * field are always 300. In the dark theme, where text is white, `font-semibold`
+ * labels drop to 400.
  */
 :root {
   --strong-weight: 600;
@@ -44,7 +44,8 @@
   }
 }
 .on-blueprint {
-  --font-weight-semibold: 400;
+  font-weight: 300;
+  --font-weight-semibold: 300;
 }
 
 @theme inline {
@@ -337,6 +338,7 @@
   background: light-dark(#ffffff, #163660);
   color: var(--ink);
   /* Sits inside the header, but is not on the blueprint field. */
+  font-weight: 400;
   --font-weight-semibold: var(--strong-weight);
   box-shadow: 0 24px 60px rgb(4 18 38 / 0.45);
 }
