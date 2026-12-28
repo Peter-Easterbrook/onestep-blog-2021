@@ -5,7 +5,7 @@ excerpt: 'In this review, we will be looking at the new Python book from Oriley 
 cover_image: '/images/posts/img6.jpg'
 category: 'Python'
 author: 'Mike Richards'
-author_image: 'https://randomuser.me/api/portraits/men/13.jpg'
+sample: true
 ---
 
 <!-- Markdow generator - https://jaspervdj.be/lorem-markdownum/ -->
@@ -30,10 +30,12 @@ consequitur et quoque scinditque in. Ratis laborum instabat quaedam partem
 Phoebus, manus _partibus poenas_. Sola armos adhuc; chaos agit ora manifesta
 procul fugitque corpora iugales!
 
-    var ethics_font_drive = cycleSystemProgram + deprecatedTransferIp.ide(3) /
-            rgb + nybbleBaseband;
-    permalinkCertificateMacintosh(ergonomicsIsdnDns);
-    boot = bridgeDaemonActive;
+```js
+var ethics_font_drive = cycleSystemProgram + deprecatedTransferIp.ide(3) /
+        rgb + nybbleBaseband;
+permalinkCertificateMacintosh(ergonomicsIsdnDns);
+boot = bridgeDaemonActive;
+```
 
 ## O contra diu
 

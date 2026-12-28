@@ -5,7 +5,7 @@ excerpt: 'Crash course to learn the React JavaScript library. We will look at co
 cover_image: '/images/posts/img5.jpg'
 category: 'JavaScript'
 author: 'Jane Doe'
-author_image: 'https://randomuser.me/api/portraits/women/11.jpg'
+sample: true
 ---
 
 <!-- Markdow generator - https://jaspervdj.be/lorem-markdownum/ -->
@@ -30,10 +30,12 @@ consequitur et quoque scinditque in. Ratis laborum instabat quaedam partem
 Phoebus, manus _partibus poenas_. Sola armos adhuc; chaos agit ora manifesta
 procul fugitque corpora iugales!
 
-    var ethics_font_drive = cycleSystemProgram + deprecatedTransferIp.ide(3) /
-            rgb + nybbleBaseband;
-    permalinkCertificateMacintosh(ergonomicsIsdnDns);
-    boot = bridgeDaemonActive;
+```js
+var ethics_font_drive = cycleSystemProgram + deprecatedTransferIp.ide(3) /
+        rgb + nybbleBaseband;
+permalinkCertificateMacintosh(ergonomicsIsdnDns);
+boot = bridgeDaemonActive;
+```
 
 ## O contra diu
 

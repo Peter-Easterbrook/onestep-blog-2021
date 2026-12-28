@@ -1,0 +1,351 @@
+@import 'tailwindcss';
+
+/*
+ * Colours are light-dark() pairs, so they follow `color-scheme`. The system
+ * setting applies by default; [data-theme] is set only when the reader overrides it.
+ */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #0a1c33);
+  --sheet: light-dark(#eef3f8, #10294a);
+  --ink: light-dark(#13202f, #e8f0f8);
+  --ink-soft: light-dark(#4b5b6d, #a9bcd1);
+  --rule: light-dark(#cbd6e1, #28476c);
+  --link: light-dark(#0f4c94, #8cc2ff);
+  --pencil: light-dark(#c0301f, #ff9a86);
+  --link-tint: light-dark(#e0ecf9, #173a66);
+  --marker: light-dark(#ffe58a, #2f6db5);
+  /* The blueprint field is the same in both themes: the steel logo needs it. */
+  --blueprint: #0f3d73;
+  --sheet-edge: light-dark(#0f3d73, #4f8fd6);
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/*
+ * Weights: headings (anything in the display font) and text on the blueprint
+ * field are always 300. In the dark theme, where text is white, `font-semibold`
+ * labels drop to 400.
+ */
+:root {
+  --strong-weight: 600;
+  --font-weight-semibold: var(--strong-weight);
+}
+:root[data-theme='dark'] {
+  --strong-weight: 400;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --strong-weight: 400;
+  }
+}
+.on-blueprint {
+  font-weight: 300;
+  --font-weight-semibold: 300;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-link: var(--link);
+  --color-pencil: var(--pencil);
+  --color-blueprint: var(--blueprint);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-heading), 'Century Gothic', system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  strong,
+  b,
+  th {
+    font-weight: var(--font-weight-semibold);
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--pencil);
+    outline-offset: 3px;
+  }
+  .on-blueprint :focus-visible {
+    outline-color: #fff;
+  }
+  .search-dialog :focus-visible {
+    outline-color: var(--pencil);
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+/*
+ * Touch language: things respond like paper and instruments on a drawing board.
+ * No underline-on-hover. Hover effects need a real pointer; the press works on touch too.
+ */
+
+/* Text controls (nav, tabs, contents, pagination): a surface that gives when pressed. */
+@utility tactile {
+  border-radius: 6px;
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    scale 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+  @media (hover: hover) {
+    &:hover {
+      background-color: color-mix(in srgb, currentColor 13%, transparent);
+    }
+  }
+  &:active {
+    scale: 0.95;
+  }
+}
+
+/* Solid buttons and post covers: a sheet that lifts off the page and presses flat. */
+.sheet {
+  --lift: 0px;
+  translate: calc(var(--lift) * -1) calc(var(--lift) * -1);
+  box-shadow: calc(var(--lift) * 2) calc(var(--lift) * 2) 0 var(--sheet-shadow, var(--sheet-edge));
+  transition:
+    translate 0.22s cubic-bezier(0.3, 1.4, 0.5, 1),
+    box-shadow 0.22s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.card-link {
+  transition: color 0.18s;
+}
+.swatch {
+  transition: rotate 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.brand-mark {
+  transition: rotate 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@media (hover: hover) {
+  .sheet-button:hover {
+    --lift: 3px;
+  }
+  .card:has(.card-link:hover) .sheet {
+    --lift: 5px;
+  }
+  .card-link:hover {
+    color: var(--link);
+  }
+  a:hover > .swatch {
+    rotate: 45deg;
+  }
+  a:hover > .brand-mark {
+    rotate: 24deg;
+  }
+}
+.sheet-button:active,
+.card:has(.card-link:active) .sheet {
+  --lift: 0px;
+  transition-duration: 0.06s;
+}
+
+/* Construction lines around the logo */
+.construction {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #9cc4ee;
+  stroke-width: 1;
+  pointer-events: none;
+}
+.construction * {
+  vector-effect: non-scaling-stroke;
+}
+/* pathLength dashes only line up when the stroke scales with the drawing. */
+.construction .drawn {
+  vector-effect: none;
+  stroke-width: 0.5;
+  stroke-dasharray: 1;
+  animation: draw 1.4s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Article body */
+.prose {
+  font-size: 1.1875rem;
+  line-height: 1.7;
+}
+.prose > * + * {
+  margin-top: 1.25em;
+}
+.prose :is(h2, h3, h4) {
+  margin-top: 1.9em;
+  scroll-margin-top: 1.5rem;
+}
+.prose :is(h2, h3, h4) + * {
+  margin-top: 0.6em;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose h2 {
+  font-size: 2rem;
+}
+.prose h3 {
+  font-size: 1.6rem;
+}
+.prose h4 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 300;
+}
+/* In the dark theme emphasis comes from colour, since the weight stays at 400. */
+.prose :is(strong, b) {
+  color: light-dark(var(--ink), #ffdf9e);
+}
+.prose a {
+  padding: 0.08em 0.3em;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  color: var(--link);
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 / 0% 100% var(--link-tint);
+  transition:
+    background-size 0.28s ease-out,
+    color 0.28s;
+}
+.prose a:has(img) {
+  padding: 0;
+  background: none;
+}
+/* The empty string after the slash keeps screen readers from announcing the arrow. */
+.prose a[href^='http']:not(:has(img))::after {
+  content: '\2009↗' / '';
+  font-size: 0.8em;
+}
+/* Links rest on a tinted label, so they never depend on text colour alone. Hover is a marker swipe. */
+@media (hover: hover) {
+  .prose a:hover {
+    color: var(--ink);
+    background-size: 100% 100%;
+  }
+}
+.prose a:active {
+  background-size: 100% 100%;
+}
+.prose ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.prose ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.prose li + li {
+  margin-top: 0.35em;
+}
+.prose li::marker {
+  color: var(--ink-soft);
+}
+.prose blockquote {
+  padding: 1rem 1.5rem;
+  background: var(--sheet);
+  color: var(--ink-soft);
+}
+.prose img {
+  display: inline-block;
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+.prose :not(pre) > code {
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+  background: var(--sheet);
+}
+/* !important: Shiki writes its theme background as an inline style. */
+.prose pre {
+  overflow-x: auto;
+  padding: 1.1rem 1.25rem;
+  border-radius: 4px;
+  background: var(--sheet) !important;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.prose .table-scroll {
+  overflow-x: auto;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+.prose :is(th, td) {
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+.prose hr {
+  border-color: var(--rule);
+}
+
+/* Search */
+.search-dialog {
+  width: min(40rem, calc(100vw - 2rem));
+  max-height: min(34rem, calc(100dvh - 4rem));
+  margin: clamp(1rem, 12vh, 8rem) auto auto;
+  border-radius: 6px;
+  background: light-dark(#ffffff, #163660);
+  color: var(--ink);
+  /* Sits inside the header, but is not on the blueprint field. */
+  font-weight: 400;
+  --font-weight-semibold: var(--strong-weight);
+  box-shadow: 0 24px 60px rgb(4 18 38 / 0.45);
+}
+.search-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.search-dialog::backdrop {
+  background: rgb(6 22 44 / 0.65);
+}

@@ -5,7 +5,7 @@ excerpt: 'The most straightforward way of using XState with React is through loc
 cover_image: '/images/posts/img8.jpg'
 category: 'JavaScript'
 author: 'Sam Smith'
-author_image: 'https://randomuser.me/api/portraits/men/18.jpg'
+sample: true
 ---
 
 <!-- https://jaspervdj.be/lorem-markdownum/ -->
@@ -31,10 +31,12 @@ consequitur et quoque scinditque in. Ratis laborum instabat quaedam partem
 Phoebus, manus _partibus poenas_. Sola armos adhuc; chaos agit ora manifesta
 procul fugitque corpora iugales!
 
-    var ethics_font_drive = cycleSystemProgram + deprecatedTransferIp.ide(3) /
-            rgb + nybbleBaseband;
-    permalinkCertificateMacintosh(ergonomicsIsdnDns);
-    boot = bridgeDaemonActive;
+```js
+var ethics_font_drive = cycleSystemProgram + deprecatedTransferIp.ide(3) /
+        rgb + nybbleBaseband;
+permalinkCertificateMacintosh(ergonomicsIsdnDns);
+boot = bridgeDaemonActive;
+```
 
 ## O contra diu
 
