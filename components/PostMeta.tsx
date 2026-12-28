@@ -6,9 +6,9 @@ export function CategoryLink({ name }: { name: string }) {
   return (
     <Link
       href={`/blog/category/${slugify(name)}`}
-      className="relative z-1 inline-flex items-center gap-2 font-semibold underline-offset-4 hover:underline"
+      className="relative z-1 inline-flex items-center gap-2 font-semibold tactile -mx-1.5 px-1.5"
     >
-      <span aria-hidden="true" className="size-3" style={{ background: categoryColor(name) }} />
+      <span aria-hidden="true" className="swatch size-3" style={{ background: categoryColor(name) }} />
       {name}
     </Link>
   );

@@ -26,15 +26,15 @@ export default function BlogListing({ title, posts, categories, activeCategory, 
     <div className="wrap pt-12 lg:pt-16">
       <h1 className="text-4xl lg:text-5xl">{title}</h1>
       <nav aria-label="Categories" className="mt-6 mb-10 border-b border-rule">
-        <ul className="flex flex-wrap gap-x-6">
+        <ul className="-mx-3 flex flex-wrap">
           {tabs.map((tab) => (
             <li key={tab.href}>
               <Link
                 href={tab.href}
                 aria-current={tab.active ? 'page' : undefined}
-                className="-mb-px flex h-11 items-center gap-2 border-b-3 border-transparent hover:border-rule aria-[current=page]:border-pencil aria-[current=page]:font-semibold"
+                className="tactile relative mb-1 flex h-11 items-center gap-2 px-3 after:absolute after:inset-x-3 after:-bottom-1.25 after:h-0.75 aria-[current=page]:font-semibold aria-[current=page]:after:bg-pencil"
               >
-                {tab.color && <span aria-hidden="true" className="size-3" style={{ background: tab.color }} />}
+                {tab.color && <span aria-hidden="true" className="swatch size-3" style={{ background: tab.color }} />}
                 {tab.name}
               </Link>
             </li>

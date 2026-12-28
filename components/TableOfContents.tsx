@@ -2,10 +2,10 @@ import type { Heading } from '@/lib/markdown';
 
 function Links({ headings }: { headings: Heading[] }) {
   return (
-    <ol className="mt-2">
+    <ol className="mt-2 px-2 lg:pl-0">
       {headings.map(({ id, text, depth }) => (
         <li key={id} className={depth > 2 ? 'pl-4' : ''}>
-          <a href={`#${id}`} className="block py-1.5 text-ink-soft underline-offset-4 hover:text-ink hover:underline">
+          <a href={`#${id}`} className="tactile -mx-2 block px-2 py-1.5 text-ink-soft hover:text-ink">
             {text}
           </a>
         </li>

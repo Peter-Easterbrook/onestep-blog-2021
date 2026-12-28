@@ -24,7 +24,7 @@ export default function HomePage() {
             <h2 id="recent" className="text-3xl">
               More recent posts
             </h2>
-            <Link href="/blog" className="py-2 text-link underline underline-offset-4">
+            <Link href="/blog" className="tactile -mr-3 px-3 py-2 text-link">
               All posts
             </Link>
           </div>

@@ -13,8 +13,10 @@
   --rule: light-dark(#cbd6e1, #28476c);
   --link: light-dark(#0f4c94, #8cc2ff);
   --pencil: light-dark(#c0301f, #ff9a86);
+  --marker: light-dark(#ffe58a, #1d4f8a);
   /* The blueprint field is the same in both themes: the steel logo needs it. */
   --blueprint: #0f3d73;
+  --sheet-edge: light-dark(#0f3d73, #4f8fd6);
 }
 :root[data-theme='light'] {
   color-scheme: light;
@@ -95,6 +97,69 @@
   padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
 
+/*
+ * Touch language: things respond like paper and instruments on a drawing board.
+ * No underline-on-hover. Hover effects need a real pointer; the press works on touch too.
+ */
+
+/* Text controls (nav, tabs, contents, pagination): a surface that gives when pressed. */
+@utility tactile {
+  border-radius: 6px;
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    scale 0.18s cubic-bezier(0.3, 1.6, 0.5, 1);
+  @media (hover: hover) {
+    &:hover {
+      background-color: color-mix(in srgb, currentColor 13%, transparent);
+    }
+  }
+  &:active {
+    scale: 0.95;
+  }
+}
+
+/* Solid buttons and post covers: a sheet that lifts off the page and presses flat. */
+.sheet {
+  --lift: 0px;
+  translate: calc(var(--lift) * -1) calc(var(--lift) * -1);
+  box-shadow: calc(var(--lift) * 2) calc(var(--lift) * 2) 0 var(--sheet-shadow, var(--sheet-edge));
+  transition:
+    translate 0.22s cubic-bezier(0.3, 1.4, 0.5, 1),
+    box-shadow 0.22s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.card-link {
+  transition: color 0.18s;
+}
+.swatch {
+  transition: rotate 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.brand-mark {
+  transition: rotate 0.6s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@media (hover: hover) {
+  .sheet-button:hover {
+    --lift: 3px;
+  }
+  .card:has(.card-link:hover) .sheet {
+    --lift: 5px;
+  }
+  .card-link:hover {
+    color: var(--link);
+  }
+  a:hover > .swatch {
+    rotate: 45deg;
+  }
+  a:hover > .brand-mark {
+    rotate: 24deg;
+  }
+}
+.sheet-button:active,
+.card:has(.card-link:active) .sheet {
+  --lift: 0px;
+  transition-duration: 0.06s;
+}
+
 /* Construction lines around the logo */
 .construction {
   position: absolute;
@@ -172,9 +237,18 @@
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
+  border-radius: 2px;
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 / 0% 100%;
+  transition: background-size 0.28s ease-out;
 }
-.prose a:hover {
-  text-decoration-thickness: 2px;
+/* A marker swipe. The underline is permanent, so links never depend on colour alone. */
+@media (hover: hover) {
+  .prose a:hover {
+    background-size: 100% 100%;
+  }
+}
+.prose a:active {
+  background-size: 100% 100%;
 }
 .prose ul {
   list-style: disc;

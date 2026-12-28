@@ -53,7 +53,7 @@ export default function Hero() {
           </p>
           <Link
             href="/blog"
-            className="mt-8 inline-flex h-12 items-center rounded bg-white px-6 text-lg font-[600] text-blueprint hover:bg-[#d5e4f4]"
+            className="sheet sheet-button mt-8 inline-flex h-12 items-center rounded bg-white px-6 text-lg font-[600] text-blueprint [--sheet-shadow:#6fa9e6]"
           >
             Read all posts
           </Link>

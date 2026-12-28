@@ -97,9 +97,9 @@ export default function Search() {
       <button
         type="button"
         onClick={open}
-        aria-label="Search posts"
+        aria-label="Search Ctrl K"
         aria-keyshortcuts="Control+K Meta+K"
-        className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-full text-lg hover:bg-white/15 md:border md:border-white/45 md:px-4"
+        className="flex h-11 min-w-11 items-center justify-center gap-2 tactile rounded-full text-lg md:border md:border-white/45 md:px-4"
       >
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
           <circle cx="10.5" cy="10.5" r="6.5" />
@@ -140,7 +140,7 @@ export default function Search() {
           <button
             type="button"
             onClick={() => dialog.current?.close()}
-            className="h-11 rounded px-3 text-ink-soft hover:bg-ink/10"
+            className="tactile h-11 px-3 text-ink-soft"
           >
             Close
           </button>

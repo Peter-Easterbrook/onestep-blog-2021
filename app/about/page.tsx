@@ -32,7 +32,7 @@ export default function AboutPage() {
         ))}
       </dl>
       <p className="mt-10">
-        <Link href="/blog" className="text-link underline underline-offset-4">
+        <Link href="/blog" className="tactile -ml-3 px-3 py-2 text-link">
           Read all posts
         </Link>
       </p>

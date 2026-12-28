@@ -12,7 +12,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/blog"
-        className="mt-8 inline-flex h-12 items-center rounded bg-blueprint px-6 text-lg text-white hover:underline"
+        className="sheet sheet-button mt-8 inline-flex h-12 items-center rounded bg-blueprint px-6 text-lg text-white [--sheet-shadow:var(--rule)]"
       >
         See all posts
       </Link>

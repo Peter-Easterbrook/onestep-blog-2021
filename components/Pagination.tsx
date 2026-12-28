@@ -4,7 +4,7 @@ const pageHref = (page: number) => (page === 1 ? '/blog' : `/blog/page/${page}`)
 
 export default function Pagination({ current, total }: { current: number; total: number }) {
   if (total < 2) return null;
-  const item = 'grid h-11 min-w-11 place-items-center rounded px-3 hover:bg-sheet';
+  const item = 'grid h-11 min-w-11 place-items-center px-3 tactile';
   return (
     <nav aria-label="Pages" className="mt-14 border-t border-rule pt-6">
       <ul className="flex flex-wrap items-center justify-center gap-1">

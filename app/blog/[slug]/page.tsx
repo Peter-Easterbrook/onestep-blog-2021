@@ -37,9 +37,9 @@ export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): P
 function Neighbour({ post, label }: { post?: Post; label: string }) {
   if (!post) return <span />;
   return (
-    <Link href={`/blog/${post.slug}`} className="group block py-6">
+    <Link href={`/blog/${post.slug}`} className="tactile my-2 -mx-3 block px-3 py-4 [&:hover>:last-child]:text-link">
       <span className="text-ink-soft">{label}</span>
-      <span className="mt-1 block font-display text-xl font-semibold decoration-2 underline-offset-4 group-hover:underline">
+      <span className="mt-1 block font-display text-xl font-semibold transition-colors">
         {post.title}
       </span>
     </Link>

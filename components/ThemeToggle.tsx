@@ -21,7 +21,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Switch between light and dark theme"
-      className="-mr-2.5 grid size-11 place-items-center rounded-full hover:bg-white/15"
+      className="-mr-2.5 grid size-11 place-items-center tactile rounded-full"
     >
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
         <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
