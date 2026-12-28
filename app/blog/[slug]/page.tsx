@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>): P
     description: post.excerpt,
     authors: [{ name: post.author }],
     alternates: { canonical: `/blog/${slug}` },
-    robots: post.sample ? { index: false } : undefined,
+    robots: { noimageindex: true, ...(post.sample && { index: false }) },
     openGraph: {
       type: 'article',
       title: post.title,
@@ -39,7 +39,7 @@ function Neighbour({ post, label }: { post?: Post; label: string }) {
   return (
     <Link href={`/blog/${post.slug}`} className="tactile my-2 -mx-3 block px-3 py-4 [&:hover>:last-child]:text-link">
       <span className="text-ink-soft">{label}</span>
-      <span className="mt-1 block font-display text-xl font-semibold transition-colors">
+      <span className="mt-1 block font-display text-2xl font-light transition-colors">
         {post.title}
       </span>
     </Link>

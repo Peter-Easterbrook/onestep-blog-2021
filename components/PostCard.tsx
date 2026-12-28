@@ -26,7 +26,7 @@ export default function PostCard({ post, headingLevel: Heading = 'h2', feature =
       </div>
       <div className={feature ? '' : 'mt-4'}>
         <PostMeta post={post} />
-        <Heading className={feature ? 'mt-3 text-3xl lg:text-[2.75rem]' : 'mt-2 text-2xl'}>
+        <Heading className={feature ? 'mt-3 text-3xl lg:text-[2.75rem]' : 'mt-2 text-[1.625rem]'}>
           {/* The link covers the whole card; the category link sits above it. */}
           <Link
             href={`/blog/${post.slug}`}

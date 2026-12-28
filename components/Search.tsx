@@ -159,7 +159,7 @@ export default function Search() {
               className="cursor-pointer rounded px-3 py-3 aria-selected:bg-ink/10"
             >
               <span className="flex items-baseline justify-between gap-4">
-                <span className="font-display text-lg font-semibold">{entry.title}</span>
+                <span className="font-display text-xl font-light">{entry.title}</span>
                 <span className="shrink-0 text-ink-soft">{entry.category}</span>
               </span>
               <span className="line-clamp-1 text-ink-soft">{entry.excerpt}</span>

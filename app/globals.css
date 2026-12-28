@@ -13,7 +13,8 @@
   --rule: light-dark(#cbd6e1, #28476c);
   --link: light-dark(#0f4c94, #8cc2ff);
   --pencil: light-dark(#c0301f, #ff9a86);
-  --marker: light-dark(#ffe58a, #1d4f8a);
+  --link-tint: light-dark(#e0ecf9, #173a66);
+  --marker: light-dark(#ffe58a, #2f6db5);
   /* The blueprint field is the same in both themes: the steel logo needs it. */
   --blueprint: #0f3d73;
   --sheet-edge: light-dark(#0f3d73, #4f8fd6);
@@ -26,18 +27,24 @@
 }
 
 /*
- * White text is never bold: it is set at 400 and sized up instead. Everything
- * emphasised uses this token (`font-semibold` included), so it drops to 400 on
- * the blueprint field and throughout the dark theme.
+ * Weights: headings (anything in the display font) are always 300. White text is
+ * never bold, so `font-semibold` labels drop to 400 on the blueprint field and
+ * throughout the dark theme.
  */
-.on-blueprint,
+:root {
+  --strong-weight: 600;
+  --font-weight-semibold: var(--strong-weight);
+}
 :root[data-theme='dark'] {
-  --font-weight-semibold: 400;
+  --strong-weight: 400;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --font-weight-semibold: 400;
+    --strong-weight: 400;
   }
+}
+.on-blueprint {
+  --font-weight-semibold: 400;
 }
 
 @theme inline {
@@ -69,7 +76,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: var(--font-weight-semibold);
+    font-weight: 300;
     line-height: 1.12;
     text-wrap: balance;
   }
@@ -87,6 +94,9 @@
   }
   .on-blueprint :focus-visible {
     outline-color: #fff;
+  }
+  .search-dialog :focus-visible {
+    outline-color: var(--pencil);
   }
 }
 
@@ -218,32 +228,43 @@
   margin-top: 0;
 }
 .prose h2 {
-  font-size: 1.875rem;
+  font-size: 2rem;
 }
 .prose h3 {
-  font-size: 1.45rem;
+  font-size: 1.6rem;
 }
 .prose h4 {
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: var(--font-weight-semibold);
+  font-size: 1.3rem;
+  font-weight: 300;
 }
 /* In the dark theme emphasis comes from colour, since the weight stays at 400. */
 .prose :is(strong, b) {
   color: light-dark(var(--ink), #ffdf9e);
 }
 .prose a {
+  padding: 0.08em 0.3em;
+  border-radius: 4px;
+  box-decoration-break: clone;
   color: var(--link);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.18em;
-  border-radius: 2px;
-  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 / 0% 100%;
-  transition: background-size 0.28s ease-out;
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 / 0% 100% var(--link-tint);
+  transition:
+    background-size 0.28s ease-out,
+    color 0.28s;
 }
-/* A marker swipe. The underline is permanent, so links never depend on colour alone. */
+.prose a:has(img) {
+  padding: 0;
+  background: none;
+}
+/* The empty string after the slash keeps screen readers from announcing the arrow. */
+.prose a[href^='http']:not(:has(img))::after {
+  content: '\2009↗' / '';
+  font-size: 0.8em;
+}
+/* Links rest on a tinted label, so they never depend on text colour alone. Hover is a marker swipe. */
 @media (hover: hover) {
   .prose a:hover {
+    color: var(--ink);
     background-size: 100% 100%;
   }
 }
@@ -315,6 +336,8 @@
   border-radius: 6px;
   background: light-dark(#ffffff, #163660);
   color: var(--ink);
+  /* Sits inside the header, but is not on the blueprint field. */
+  --font-weight-semibold: var(--strong-weight);
   box-shadow: 0 24px 60px rgb(4 18 38 / 0.45);
 }
 .search-dialog[open] {

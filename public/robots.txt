@@ -16,6 +16,7 @@ Disallow: /*.avif$
 Disallow: /*.bmp$
 Disallow: /*.svg$
 Disallow: /*.ico$
+Disallow: /_next/image
 Disallow: /favicon/
 
 User-agent: Slurp
@@ -28,6 +29,7 @@ Disallow: /*.avif$
 Disallow: /*.bmp$
 Disallow: /*.svg$
 Disallow: /*.ico$
+Disallow: /_next/image
 Disallow: /favicon/
 
 User-agent: DuckDuckBot
@@ -40,6 +42,7 @@ Disallow: /*.avif$
 Disallow: /*.bmp$
 Disallow: /*.svg$
 Disallow: /*.ico$
+Disallow: /_next/image
 Disallow: /favicon/
 
 User-agent: Applebot
@@ -52,6 +55,7 @@ Disallow: /*.avif$
 Disallow: /*.bmp$
 Disallow: /*.svg$
 Disallow: /*.ico$
+Disallow: /_next/image
 Disallow: /favicon/
 
 User-agent: PetalBot
@@ -64,6 +68,7 @@ Disallow: /*.avif$
 Disallow: /*.bmp$
 Disallow: /*.svg$
 Disallow: /*.ico$
+Disallow: /_next/image
 Disallow: /favicon/
 
 # Social media crawlers - block image indexing
@@ -84,4 +89,5 @@ Disallow: /*.avif$
 Disallow: /*.bmp$
 Disallow: /*.svg$
 Disallow: /*.ico$
+Disallow: /_next/image
 Disallow: /favicon/

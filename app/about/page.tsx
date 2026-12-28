@@ -26,7 +26,7 @@ export default function AboutPage() {
       <dl className="mt-6 max-w-4xl border-t border-rule">
         {stack.map(([name, text]) => (
           <div key={name} className="grid gap-x-8 border-b border-rule py-4 sm:grid-cols-[14rem_1fr]">
-            <dt className="font-display text-xl font-semibold">{name}</dt>
+            <dt className="font-display text-[1.375rem] font-light">{name}</dt>
             <dd className="text-ink-soft">{text}</dd>
           </div>
         ))}

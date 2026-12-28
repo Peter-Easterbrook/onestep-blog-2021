@@ -21,7 +21,7 @@ export default function Pagination({ current, total }: { current: number; total:
               href={pageHref(page)}
               aria-label={`Page ${page}`}
               aria-current={page === current ? 'page' : undefined}
-              className={`${item} aria-[current=page]:bg-blueprint aria-[current=page]:font-normal aria-[current=page]:text-white`}
+              className={`${item} aria-[current=page]:bg-blueprint aria-[current=page]:text-white`}
             >
               {page}
             </Link>

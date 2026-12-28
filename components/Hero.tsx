@@ -43,9 +43,9 @@ function Drawing() {
 export default function Hero() {
   return (
     <section className="on-blueprint overflow-clip bg-blueprint text-white">
-      <div className="wrap grid items-center gap-x-12 gap-y-16 pt-14 pb-20 md:grid-cols-[1.1fr_1fr] md:pt-20 md:pb-28">
+      <div className="wrap grid items-center gap-x-10 gap-y-16 pt-14 pb-20 md:grid-cols-[1.25fr_1fr] md:pt-20 md:pb-28">
         <div className="relative z-1 max-md:order-2">
-          <h1 className="text-[clamp(2.4rem,5.3vw,4.4rem)] leading-[1.03]">
+          <h1 className="text-[clamp(2.5rem,5.4vw,4.4rem)] leading-[1.03]">
             Web development, one step at a time
           </h1>
           <p className="mt-5 max-w-[34ch] text-xl text-[#d5e4f4]">
@@ -53,7 +53,7 @@ export default function Hero() {
           </p>
           <Link
             href="/blog"
-            className="sheet sheet-button mt-8 inline-flex h-12 items-center rounded bg-white px-6 text-lg font-[600] text-blueprint [--sheet-shadow:#6fa9e6]"
+            className="sheet sheet-button mt-8 inline-flex h-12 items-center rounded bg-white px-6 text-lg font-medium text-blueprint [--sheet-shadow:#6fa9e6]"
           >
             Read all posts
           </Link>
