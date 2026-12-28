@@ -5,7 +5,7 @@ excerpt: 'Django is a very powerful, high level Python framework for building we
 cover_image: '/images/posts/img3.jpg'
 category: 'Python'
 author: 'Sam Smith'
-author_image: 'https://randomuser.me/api/portraits/men/12.jpg'
+sample: true
 ---
 
 <!-- Markdow generator - https://jaspervdj.be/lorem-markdownum/ -->
@@ -30,10 +30,12 @@ consequitur et quoque scinditque in. Ratis laborum instabat quaedam partem
 Phoebus, manus _partibus poenas_. Sola armos adhuc; chaos agit ora manifesta
 procul fugitque corpora iugales!
 
-    var ethics_font_drive = cycleSystemProgram + deprecatedTransferIp.ide(3) /
-            rgb + nybbleBaseband;
-    permalinkCertificateMacintosh(ergonomicsIsdnDns);
-    boot = bridgeDaemonActive;
+```js
+var ethics_font_drive = cycleSystemProgram + deprecatedTransferIp.ide(3) /
+        rgb + nybbleBaseband;
+permalinkCertificateMacintosh(ergonomicsIsdnDns);
+boot = bridgeDaemonActive;
+```
 
 ## O contra diu
 

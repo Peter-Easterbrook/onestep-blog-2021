@@ -1,0 +1,252 @@
+@import 'tailwindcss';
+
+/*
+ * Colours are light-dark() pairs, so they follow `color-scheme`. The system
+ * setting applies by default; [data-theme] is set only when the reader overrides it.
+ */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #0a1c33);
+  --sheet: light-dark(#eef3f8, #10294a);
+  --ink: light-dark(#13202f, #e8f0f8);
+  --ink-soft: light-dark(#4b5b6d, #a9bcd1);
+  --rule: light-dark(#cbd6e1, #28476c);
+  --link: light-dark(#0f4c94, #8cc2ff);
+  --pencil: light-dark(#c0301f, #ff9a86);
+  /* The blueprint field is the same in both themes: the steel logo needs it. */
+  --blueprint: #0f3d73;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/*
+ * White text is never bold: it is set at 400 and sized up instead. Everything
+ * emphasised uses this token (`font-semibold` included), so it drops to 400 on
+ * the blueprint field and throughout the dark theme.
+ */
+.on-blueprint,
+:root[data-theme='dark'] {
+  --font-weight-semibold: 400;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --font-weight-semibold: 400;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-link: var(--link);
+  --color-pencil: var(--pencil);
+  --color-blueprint: var(--blueprint);
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-display: var(--font-heading), 'Century Gothic', system-ui, sans-serif;
+  --font-mono: var(--font-code), ui-monospace, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 1.5rem;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-semibold);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  strong,
+  b,
+  th {
+    font-weight: var(--font-weight-semibold);
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--pencil);
+    outline-offset: 3px;
+  }
+  .on-blueprint :focus-visible {
+    outline-color: #fff;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+/* Construction lines around the logo */
+.construction {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #9cc4ee;
+  stroke-width: 1;
+  pointer-events: none;
+}
+.construction * {
+  vector-effect: non-scaling-stroke;
+}
+/* pathLength dashes only line up when the stroke scales with the drawing. */
+.construction .drawn {
+  vector-effect: none;
+  stroke-width: 0.5;
+  stroke-dasharray: 1;
+  animation: draw 1.4s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Article body */
+.prose {
+  font-size: 1.1875rem;
+  line-height: 1.7;
+}
+.prose > * + * {
+  margin-top: 1.25em;
+}
+.prose :is(h2, h3, h4) {
+  margin-top: 1.9em;
+  scroll-margin-top: 1.5rem;
+}
+.prose :is(h2, h3, h4) + * {
+  margin-top: 0.6em;
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose h2 {
+  font-size: 1.875rem;
+}
+.prose h3 {
+  font-size: 1.45rem;
+}
+.prose h4 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: var(--font-weight-semibold);
+}
+/* In the dark theme emphasis comes from colour, since the weight stays at 400. */
+.prose :is(strong, b) {
+  color: light-dark(var(--ink), #ffdf9e);
+}
+.prose a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+.prose a:hover {
+  text-decoration-thickness: 2px;
+}
+.prose ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.prose ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.prose li + li {
+  margin-top: 0.35em;
+}
+.prose li::marker {
+  color: var(--ink-soft);
+}
+.prose blockquote {
+  padding: 1rem 1.5rem;
+  background: var(--sheet);
+  color: var(--ink-soft);
+}
+.prose img {
+  display: inline-block;
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+}
+.prose :not(pre) > code {
+  padding: 0.12em 0.35em;
+  border-radius: 3px;
+  background: var(--sheet);
+}
+/* !important: Shiki writes its theme background as an inline style. */
+.prose pre {
+  overflow-x: auto;
+  padding: 1.1rem 1.25rem;
+  border-radius: 4px;
+  background: var(--sheet) !important;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.prose .table-scroll {
+  overflow-x: auto;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+.prose :is(th, td) {
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+}
+.prose hr {
+  border-color: var(--rule);
+}
+
+/* Search */
+.search-dialog {
+  width: min(40rem, calc(100vw - 2rem));
+  max-height: min(34rem, calc(100dvh - 4rem));
+  margin: clamp(1rem, 12vh, 8rem) auto auto;
+  border-radius: 6px;
+  background: light-dark(#ffffff, #163660);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgb(4 18 38 / 0.45);
+}
+.search-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.search-dialog::backdrop {
+  background: rgb(6 22 44 / 0.65);
+}

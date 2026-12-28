@@ -6,7 +6,7 @@ AngularJS-powered HTML5 Markdown editor.'
 cover_image: '/images/posts/img9.png'
 category: 'Markdown'
 author: 'Jane Bloggs'
-author_image: 'https://randomuser.me/api/portraits/women/11.jpg'
+sample: true
 ---
 
 # Dillinger
